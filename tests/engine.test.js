@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {makeDeck,scoreHand,createGame,act,bustProbability,botDecision,nextRound,ROUND_COUNT} from '../engine.js';
+test('deck contains five of each rank',()=>{const deck=makeDeck();assert.equal(deck.length,40);for(let n=1;n<=8;n++)assert.equal(deck.filter(v=>v===n).length,5);});
+test('adjacency bonuses and duplicate loss',()=>{assert.equal(scoreHand([2,3,4]),15);assert.equal(scoreHand([1,4,8]),13);assert.equal(scoreHand([3,3]),0);});
+test('draw and bust preserve prior state and skip player',()=>{let g=createGame(1);g.deck=[3,5,3];const old=g;g=act(g,'draw');assert.deepEqual(old.players[0].hand,[]);g=act(g,'draw');assert.equal(bustProbability(g),1);g=act(g,'draw');assert.equal(g.players[0].status,'busted');assert.equal(g.players[0].total,0);assert.equal(g.phase,'roundEnd');assert.equal(g.players[1].total,5);});
+test('bank scores once and rotates starting player',()=>{let g=createGame(1);g.deck=[1,2,3,4];g=act(g,'draw');g=act(g,'draw');g=act(g,'bank');g=act(g,'bank');assert.equal(g.players[0].total,4);assert.equal(g.players[1].total,3);assert.equal(act(g,'bank'),g);g=nextRound(g);assert.equal(g.turn,1);assert.deepEqual(g.players[0].hand,[]);assert.equal(g.players[0].total,4);});
+test('completing all ranks auto banks',()=>{let g=createGame(1);g.players[0].hand=[1,2,3,4,5,6,7];g.deck=[2,8];g=act(g,'draw');assert.equal(g.players[0].status,'banked');assert.equal(scoreHand(g.players[0].hand),57);});
+test('100 simulated full games terminate; all scores nonnegative',()=>{for(let i=0;i<100;i++){let g=createGame(i%3+1),steps=0;while(g.phase!=='finished'&&steps++<250){g=g.phase==='roundEnd'?nextRound(g):act(g,botDecision(g));}assert.equal(g.phase,'finished');assert.equal(g.round,ROUND_COUNT);assert.ok(g.players.every(p=>Number.isInteger(p.total)&&p.total>=0));}});
