@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#122121"><title>Highline — Card Game Lab</title><link rel="stylesheet" href="style.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#122121"><title>Highline — Card Game Lab</title><link rel="stylesheet" href="style.css?v=2"></head><body>
 <main class="shell">
 <header><div><span class="eyebrow">CARD GAME LAB</span><h1>HIGHLINE<span>.</span></h1></div><button class="small secondary" id="rules">How to play</button></header>
 <div class="gamebar"><div><small>ROUND</small><strong id="round"></strong></div><div><small>DECK</small><strong id="deck"></strong></div><div class="setup"><label for="rivals">Rivals</label><select id="rivals"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select><button id="reset" class="small secondary">New game</button></div></div>
@@ -8,10 +8,11 @@
 <div id="hand" class="hand"></div>
 <div class="details"><span id="bonus"></span><label class="risk-toggle"><input id="hint" type="checkbox" checked> Show risk</label></div>
 <div id="risk" class="risk"><div><span>Chance of busting on next draw</span><strong id="chance"></strong></div><div class="track"><div id="meter"></div></div></div>
+<details class="deck-tracker"><summary>Card tracker <span id="tracker-total"></span></summary><p>Cards remaining / starting copies. Highlighted numbers match your hand.</p><div id="tracker" class="tracker-grid"></div></details>
 <div class="actions"><button id="draw" class="primary">Draw card <span>↗</span></button><button id="bank" class="secondary">Bank points <span>✓</span></button><button id="next" class="primary" hidden>Next round <span>→</span></button></div>
 </section>
 <section class="lower"><div><h2>Scoreboard</h2><div id="scores"></div></div><div><h2>Table activity</h2><ol id="logs"></ol></div></section>
 <footer>Five rounds. Make the most of every draw.</footer>
 </main>
-<dialog id="help"><h2>How to play Highline</h2><p>Play five rounds against 1–3 rivals. Highest total wins.</p><ul><li>Draw a card or bank the points in your hand.</li><li>There are five copies of each number from 1 to 8 in the deck. Drawing a number already in your hand busts it and earns zero that round.</li><li>Each number is worth its face value. Each pair of neighboring numbers adds three points (2, 3, 4 earns six bonus points).</li><li>Completing all eight numbers automatically banks your hand. A round ends when everyone banks or busts, or the deck runs out.</li><li>A fresh deck is shuffled each round. Starting player rotates; all drawn cards are public.</li></ul><button id="closeHelp" class="primary">Got it</button></dialog>
-<script type="module" src="app.js"></script></body></html>
+<dialog id="help"><h2>How to play Highline</h2><p>Play five rounds against 1–3 rivals. Highest total wins.</p><ul><li>Draw a card or bank the points in your hand.</li><li>The 40-card deck is weighted: numbers 1 through 8 have 1, 2, 4, 4, 6, 6, 8 and 9 copies, respectively. Drawing a number already in your hand busts it and earns zero that round. Lower numbers are rarer, while higher numbers carry more risk.</li><li>Each number is worth its face value. Each pair of neighboring numbers adds three points (2, 3, 4 earns six bonus points).</li><li>Completing all eight numbers automatically banks your hand. A round ends when everyone banks or busts, or the deck runs out.</li><li>A fresh deck is shuffled each round. Starting player rotates; all drawn cards are public.</li></ul><button id="closeHelp" class="primary">Got it</button></dialog>
+<script type="module" src="app.js?v=2"></script></body></html>

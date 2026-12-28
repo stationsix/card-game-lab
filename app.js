@@ -1,4 +1,4 @@
-import {createGame,act,nextRound,scoreHand,bustProbability,botDecision,ROUND_COUNT} from './engine.js';
+import {createGame,act,nextRound,scoreHand,bustProbability,botDecision,ROUND_COUNT,RANK_COUNTS,remainingCounts} from './engine.js?v=2';
 const $=id=>document.getElementById(id);
 let game=createGame(),timer=null;
 const colors=['#e2b769','#d9cfc0','#86b7a6','#e2a18a','#b6a7d3','#e6d49b','#80b8d0','#e8b3b3'];
@@ -11,6 +11,9 @@ function render(){
  $('opponents').innerHTML=game.players.slice(1).map((p,i)=>'<article class="rival '+(playing&&game.turn===i+1?'active':'')+'"><div class="rival-head"><div><h3>'+p.name+'</h3><small>'+p.style+' · '+status(p)+'</small></div><strong>'+p.total+' <small>PTS</small></strong></div><div class="mini-hand">'+(p.hand.length?cards(p.hand):'<span class="muted">No cards yet</span>')+'</div><div class="rival-points">'+scoreHand(p.hand)+' hand pts</div></article>').join('');
  $('hand').innerHTML=me.hand.length?cards(me.hand):'<div class="empty">Your cards will appear here.</div>';
  $('points').textContent=scoreHand(me.hand);
+ const remaining=remainingCounts(game);
+ $('tracker-total').textContent=game.deck.length+' left';
+ $('tracker').innerHTML=remaining.map((count,index)=>'<div class="tracker-rank'+(me.hand.includes(index+1)?' matching':'')+(count===0?' exhausted':'')+'"><b>'+ (index+1)+'</b><span>'+count+'/'+RANK_COUNTS[index]+'</span></div>').join('');
  const bonus=me.status==='busted'?0:scoreHand(me.hand)-me.hand.reduce((a,b)=>a+b,0);
  $('bonus').textContent=bonus>0?'+'+bonus+' adjacency bonus':me.status==='busted'?'Duplicate number — hand lost':'Build consecutive pairs for bonus points.';
  const chance=bustProbability(game,0);$('risk').hidden=!$('hint').checked||!playing||me.status!=='active';

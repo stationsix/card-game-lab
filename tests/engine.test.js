@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {makeDeck,scoreHand,createGame,act,bustProbability,botDecision,nextRound,ROUND_COUNT} from '../engine.js';
-test('deck contains five of each rank',()=>{const deck=makeDeck();assert.equal(deck.length,40);for(let n=1;n<=8;n++)assert.equal(deck.filter(v=>v===n).length,5);});
+import {makeDeck,scoreHand,createGame,act,bustProbability,botDecision,nextRound,ROUND_COUNT,RANK_COUNTS,remainingCounts} from '../engine.js';
+test('weighted 40-card deck has the correct per-rank distribution',()=>{const deck=makeDeck();assert.equal(deck.length,40);assert.deepEqual(RANK_COUNTS,[1,2,4,4,6,6,8,9]);assert.deepEqual(remainingCounts({deck}),RANK_COUNTS);});
+test('two exposed twos exhaust the twos; no duplicate two can be drawn',()=>{let g=createGame(1);g.deck=g.deck.filter(n=>n!==2).concat(2,2);g=act(g,'draw');g=act(g,'draw');assert.deepEqual(g.players.map(p=>p.hand),[[2],[2]]);assert.equal(remainingCounts(g)[1],0);assert.equal(bustProbability(g),0);assert.ok(!g.deck.includes(2));});
+test('a single high card is riskier than a single low card',()=>{const g=createGame(1);g.players[0].hand=[1];g.deck=g.deck.filter(n=>n!==1);assert.equal(bustProbability(g),0);g.players[0].hand=[8];g.deck=makeDeck().filter((n,i,a)=>n!==8||i!==a.indexOf(8));assert.equal(bustProbability(g),8/39);});
 test('adjacency bonuses and duplicate loss',()=>{assert.equal(scoreHand([2,3,4]),15);assert.equal(scoreHand([1,4,8]),13);assert.equal(scoreHand([3,3]),0);});
 test('draw and bust preserve prior state and skip player',()=>{let g=createGame(1);g.deck=[3,5,3];const old=g;g=act(g,'draw');assert.deepEqual(old.players[0].hand,[]);g=act(g,'draw');assert.equal(bustProbability(g),1);g=act(g,'draw');assert.equal(g.players[0].status,'busted');assert.equal(g.players[0].total,0);assert.equal(g.phase,'roundEnd');assert.equal(g.players[1].total,5);});
 test('bank scores once and rotates starting player',()=>{let g=createGame(1);g.deck=[1,2,3,4];g=act(g,'draw');g=act(g,'draw');g=act(g,'bank');g=act(g,'bank');assert.equal(g.players[0].total,4);assert.equal(g.players[1].total,3);assert.equal(act(g,'bank'),g);g=nextRound(g);assert.equal(g.turn,1);assert.deepEqual(g.players[0].hand,[]);assert.equal(g.players[0].total,4);});
