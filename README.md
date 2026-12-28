@@ -1,25 +1,26 @@
-# Card Game Lab — Highline
+# Card Game Lab — Highline: Tavern of Fortunes
 
-Highline is an original single-player push-your-luck card game. Play against up to three computer rivals over five rounds, drawing numbered cards and banking before a duplicate ends your hand. Consecutive numbers earn adjacency bonuses. This is not an official adaptation of any commercial game.
+An original solo push-your-luck card game. Play five rounds against one to three computer rivals. Bank when ready; remaining rivals continue taking turns. Highest total wins.
 
-## Weighted deck
+## 62-card deck
 
-| Rank | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-|---|---|---|---|---|---|---|---|---|
-| Copies | 1 | 2 | 4 | 4 | 6 | 6 | 8 | 9 |
+| Rank | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Copies | 1 | 2 | 3 | 4 | 5 | 5 | 7 | 7 | 9 | 9 |
 
-40 cards total. The in-game card tracker shows remaining copies, and the risk indicator uses the actual remaining deck. Adjacent ranks still earn three bonus points per pair.
+52 number cards + 10 powers. Each active adjacent pair earns +3. Duplicate active number busts the active hand. Vaulted cards are safe, don't count toward adjacency or duplicates, and retain face value. Banks and busts immediately settle their score; others keep playing until their turns end.
 
-## Run locally
-Requires no dependencies or build step. With Python 3 installed, run `python3 -m http.server 8080` from the repository root and open http://localhost:8080. With Node.js installed, `npm start` is shorthand.
+- **Vault x3:** choose a number to protect, or reserve protection for the next number if empty.
+- **Lockout x2:** force one active rival to bank.
+- **Firefly x3:** +5 if safely banked, lost if busted.
+- **Wayfinder x2:** reveal the next card; draw it now or move it to the bottom.
+  
+The odds indicator and optional tracker account for remaining number and power cards. A fresh deck and rotating starter begin each round.
+
+## Run
+No build step or runtime dependencies. Run `python3 -m http.server 8080` locally or visit https://stationsix.github.io/card-game-lab/.
 
 ## Tests
-Run `npm test` with Node.js 20+.
+`npm test` (Node 20+). The engine tests cover special cards, continued rival play, scoring, deck exhaustion and hundreds of simulated games. Original fantasy tavern illustration is in `assets/tavern.webp`.
 
-## Structure
-- `engine.js`: pure deck, scoring, turn and AI logic.
-- `app.js`: game UI, computer turn scheduling, event handling.
-- `index.html`, `style.css`: responsive tabletop UI.
-- `tests/engine.test.js`: rules, scoring and simulation tests.
-
-The app is static and can be hosted on any static hosting service. Play online at https://stationsix.github.io/card-game-lab/. GitHub Pages deploys the main branch.
+GitHub Pages deploys from main.
