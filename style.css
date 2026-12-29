@@ -90,3 +90,34 @@ button.playing-card:hover{transform:translateY(-3px);box-shadow:0 5px 0 #8e6245,
 .card-dialog .reveal-stage .spent-mark{font-size:56px}
 #lockout-notice h2{color:#3b607b}
 @media(prefers-reduced-motion:reduce){button.playing-card{transition:none}}
+
+/* Private reserve edition */
+.atlas.new-atlas{background-image:url('assets/reserve.webp');background-size:200% 200%}
+.secret-back{padding:3px;background:#3d235a;border-color:#a87845;box-shadow:0 3px #634454}
+.secret-art{width:100%;height:100%;aspect-ratio:auto;background-size:200% 200%;border-radius:5px}
+.mini-hand .secret-back{padding:1px}
+.mini-hand .secret-art{border-radius:3px}
+.power-card.chance{background:linear-gradient(145deg,#ffedbd,#bbdcc0)}
+.power-card.mirror{background:linear-gradient(145deg,#f4e3ff,#bda9ef)}
+.power-card.clover{background:linear-gradient(145deg,#e5f5bc,#8fca9d)}
+.power-card.spent{background:#e6d9cf}
+.power-title{white-space:normal;line-height:1.05}
+#handoff::backdrop{background:#2e2633}
+#handoff{box-shadow:0 12px 50px #1d162b9c}
+.attack-actions{display:grid;gap:7px}
+.attack-actions button{margin-top:0;justify-content:center}
+.mirror-action{border-color:#8559a2;background:linear-gradient(#efe0ff,#d2b8e9)}
+.clover-choice{display:flex;justify-content:center;gap:14px;margin-top:10px}
+.clover-card{display:grid;justify-items:center;gap:8px;padding:6px;background:#fff7e2;border:1px solid #bd9a61;border-radius:10px;color:#634b47;font:700 12px system-ui,sans-serif}
+.clover-card:hover{background:#ffedbe}
+.details:has(#bonus[hidden]){display:none}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #c8a77e}
+.setting-row span{display:grid;gap:4px;font:14px/1.4 system-ui,sans-serif}
+.setting-row small{font:12px/1.4 system-ui,sans-serif;letter-spacing:0;color:#795963}
+.setting-row input{width:21px;height:21px;accent-color:#8b5b9e;flex:none}
+#settings{max-width:420px}
+#settings-button{white-space:nowrap}
+@media(max-width:600px){.gamebar{gap:9px;flex-wrap:wrap}.setup{gap:6px;justify-content:flex-end}.setup .small{padding:8px 9px!important;font-size:11px!important}.setup #mode-label{font-size:11px}.clover-card .playing-card{width:76px}}
+.private-reserve{border:1px solid #987bb2;background:linear-gradient(145deg,#f0e6fa,#e1d8f1);padding:9px 12px 12px;border-radius:12px;margin-bottom:12px;box-shadow:inset 0 1px 2px #593d6720}
+.private-reserve h3{margin:0 0 8px;color:#614477;font:800 11px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:1px}
+.reserve-cards{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
