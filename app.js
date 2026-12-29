@@ -1,4 +1,4 @@
-import {createGame,createLocalGame,act,nextRound,scoreHand,bustProbability,botDecision,ROUND_COUNT,RANK_COUNTS,POWERS,remainingCounts,remainingPowers,potentialScore,securedPoints,powerBonus} from './engine.js?v=4';
+import {createGame,createLocalGame,act,nextRound,scoreHand,bustProbability,botDecision,ROUND_COUNT,RANK_COUNTS,POWERS,remainingCounts,remainingPowers,potentialScore,securedPoints,powerBonus} from './engine.js?v=5';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let game=createGame(),timer=null,shownHuman=0,expanded=new Set();
@@ -11,14 +11,14 @@ function card(n,extra=''){
 }
 function cards(hand){return hand.map((n,i)=>card(n,hand.indexOf(n)!==i?'duplicate':'')).join('');}
 function spread(p){return cards(p.hand)+p.powers.map(n=>card(n)).join('');}
-function status(p){return p.status==='busted'?'Busted':p.status==='banked'?'Banked':p.skip?'Jinxed':'In play';}
+function status(p){return p.status==='busted'?'Busted':p.status==='banked'?'Banked':p.forcedDraw?'Hexed':'In play';}
 function renderChoice(p,isHuman){
  const choice=$('choice');choice.hidden=!isHuman||!game.pending||game.turn!==shownHuman;
  if(choice.hidden){choice.innerHTML='';return;}
  const type=game.pending.type,power=POWERS[type];
  const head='<div class="choice-head">'+card(type)+'<div><h3>'+power.name+'</h3><p>'+esc(power.description)+'</p></div></div>';
  if(type==='vault')choice.innerHTML=head+'<div class="choice-buttons">'+p.hand.map(n=>'<button class="secondary" data-action="vault:'+n+'">Vault '+n+'</button>').join('')+'</div>';
- if(type==='lock'||type==='jinx')choice.innerHTML=head+'<div class="choice-buttons">'+game.players.map((r,i)=>i!==game.turn&&r.status==='active'?'<button class="secondary" data-action="'+type+':'+i+'">'+art(r.portrait,'choice-avatar')+esc(r.name)+'</button>':'').join('')+'</div>';
+ if(type==='lock'||type==='hex')choice.innerHTML=head+'<div class="choice-buttons">'+game.players.map((r,i)=>i!==game.turn&&r.status==='active'?'<button class="secondary" data-action="'+type+':'+i+'">'+art(r.portrait,'choice-avatar')+esc(r.name)+'</button>':'').join('')+'</div>';
  if(type==='compass')choice.innerHTML=head+'<div class="peek">'+card(game.deck.at(-1))+'<div><button class="primary" data-action="keep">Draw it</button><button class="secondary" data-action="tuck">Send to bottom</button></div></div>';
 }
 function render(){
@@ -26,7 +26,7 @@ function render(){
  $('round').textContent=game.round+' / '+ROUND_COUNT;$('deck').textContent=game.deck.length+' cards';$('mode-label').textContent=game.mode==='local'?'Pass & play':'Solo';
  $('opponents').innerHTML=game.players.map((r,i)=>{
   const open=expanded.has(i),activeClass=playing&&game.turn===i?' active':'';
-  return '<article class="rival'+activeClass+'"><button class="player-summary" type="button" data-player="'+i+'" aria-expanded="'+open+'">'+art(r.portrait,'portrait')+'<span class="player-name"><b>'+esc(r.name)+'</b><small>'+status(r)+'</small></span><span class="player-total"><b>'+r.total+'</b><small>TOTAL</small></span></button><div class="mini-hand">'+(spread(r)||'<span class="muted">No cards yet</span>')+'</div><div class="rival-points">'+potentialScore(r)+' round pts'+(r.vault.length?' · '+securedPoints(r)+' protected':'')+'</div>'+(open?'<div class="player-info"><b>'+esc(r.style)+'</b><div>Round points: '+potentialScore(r)+'</div><div>Vault: '+securedPoints(r)+' pts'+(r.vault.length?' ('+r.vault.join(', ')+')':'')+'</div><div>Power bonus: '+(r.status==='busted'?0:powerBonus(r))+' pts</div><div>Wards: '+r.wards+' · Lanterns: '+r.lanterns+'</div><div>Pending vaults: '+r.vaultTokens+' · Skipped turns: '+r.skip+'</div>'+(r.status==='active'&&$('hint').checked?'<div>Bust chance: '+Math.round(bustProbability(game,i)*100)+'%</div>':'')+'</div>':'')+'</article>';
+  return '<article class="rival'+activeClass+'"><button class="player-summary" type="button" data-player="'+i+'" aria-expanded="'+open+'">'+art(r.portrait,'portrait')+'<span class="player-name"><b>'+esc(r.name)+'</b><small>'+status(r)+'</small></span><span class="player-total"><b>'+r.total+'</b><small>TOTAL</small></span></button><div class="mini-hand">'+(spread(r)||'<span class="muted">No cards yet</span>')+'</div><div class="rival-points">'+potentialScore(r)+' round pts'+(r.vault.length?' · '+securedPoints(r)+' protected':'')+'</div>'+(open?'<div class="player-info"><b>'+esc(r.style)+'</b><div>Round points: '+potentialScore(r)+'</div><div>Vault: '+securedPoints(r)+' pts'+(r.vault.length?' ('+r.vault.join(', ')+')':'')+'</div><div>Power bonus: '+(r.status==='busted'?0:powerBonus(r))+' pts</div><div>Wards: '+r.wards+' · Lanterns: '+r.lanterns+'</div><div>Pending vaults: '+r.vaultTokens+' · Forced draws: '+r.forcedDraw+'</div>'+(r.status==='active'&&$('hint').checked?'<div>Bust chance: '+Math.round(bustProbability(game,i)*100)+'%</div>':'')+'</div>':'')+'</article>';
  }).join('');
  $('hand-label').textContent=game.mode==='local'?p.name.toUpperCase()+'’S HAND':'YOUR HAND';
  $('hand').innerHTML=spread(p)||'<div class="empty">Your cards will appear here.</div>';
@@ -42,10 +42,10 @@ function render(){
  const chance=bustProbability(game,index);$('risk').hidden=!$('hint').checked||!playing||p.status!=='active'||!!game.pending;
  $('chance').textContent=Math.round(chance*100)+'%';$('meter').style.width=chance*100+'%';$('meter').style.background=chance>.35?'#e05374':chance>.2?'#efad49':'#43aa83';
  let message=mine?game.pending?'Choose your power':game.mode==='local'?p.name+'’s move':'Your move':playing?active.name+' is playing…':game.phase==='roundEnd'?'Round complete':'Game complete';
- $('turn-detail').textContent=playing&&p.status!=='active'?p.name+' '+(p.status==='banked'?'banked':'busted and kept')+' '+p.roundPoints+' points. Others are still playing.':playing&&mine?'Draw or bank before fortune turns.':'';
+ $('turn-detail').textContent=playing&&p.status!=='active'?p.name+' '+(p.status==='banked'?'banked':'busted and kept')+' '+p.roundPoints+' points. Others are still playing.':playing&&mine?(game.pending?'Resolve your power.':p.forcedDraw?'Hexed! You must draw instead of banking.':'Draw or bank before fortune turns.'):'';
  if(game.phase==='finished'){const max=Math.max(...game.players.map(r=>r.total)),w=game.players.filter(r=>r.total===max);message=w.length>1?'Tie: '+w.map(r=>r.name).join(' & '):w[0].name+' wins!';}
  $('message').textContent=message;
- $('draw').disabled=!canAct;$('bank').disabled=!canAct;$('draw').hidden=!playing;$('bank').hidden=!playing;
+ $('draw').disabled=!canAct;$('bank').disabled=!canAct||p.forcedDraw>0;$('draw').hidden=!playing;$('bank').hidden=!playing;
  $('next').hidden=playing;$('next').innerHTML=game.phase==='finished'?'Play again <span>→</span>':'Next round <span>→</span>';
  const reveal=game.revealed;
  $('last-draw').innerHTML=reveal?'<span>Last draw: <b>'+esc(game.players[reveal.player].name)+'</b></span><span class="draw-tag">'+(typeof reveal.card==='number'?reveal.card:POWERS[reveal.card].name)+'</span>':'';

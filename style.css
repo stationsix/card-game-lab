@@ -20,7 +20,7 @@ select,input:not([type=checkbox]){font:inherit;color:#4b3747;background:#fff9ed;
 .table{color:#392737;background:radial-gradient(ellipse at 50% 0,#c9efca,#a5dec7 65%,#8ecdb9);border-color:#ba8651;box-shadow:inset 0 0 0 5px #7dbda9,inset 0 0 0 6px #fff0b5,0 5px 0 #a67d57,0 13px 30px #a1744e30}
 .table h2,.score strong{color:#4e3d5a}.table .eyebrow,.table small{color:#566567}.turn-detail,.details,.last-draw{color:#425e55}.empty{border-color:#649f8d;color:#456c60}.risk-toggle input{accent-color:#9965a2}.track{background:#76b6a3}.risk{color:#3d5a51}.draw-tag{color:#51364d;background:#ffe5a3}
 .playing-card{width:83px;border:2px solid #73495f;box-shadow:0 3px #88615e,0 4px 8px #795c5530;background:radial-gradient(ellipse at 50% 42%,#fff9,transparent 60%),var(--card-color,#efca91)}.playing-card b{font-size:46px}.playing-card .motif{font-size:62px;color:#b36d914d}.playing-card.duplicate{outline-color:#e95473}
-.power-card{background:linear-gradient(150deg,#ffefc5,#f6c9e1);padding:5px;justify-content:space-between;gap:1px;border-color:#87506f}.power-card.lock{background:linear-gradient(145deg,#e9fbff,#a8d9ff)}.power-card.spark{background:linear-gradient(145deg,#fff4bc,#f6c36d)}.power-card.compass{background:linear-gradient(145deg,#e8ffe1,#a1e5c2)}.power-card.ward{background:linear-gradient(145deg,#e0ddff,#c7aef2)}.power-card.lantern{background:linear-gradient(145deg,#fff9bb,#ceec9e)}.power-card.jinx{background:linear-gradient(145deg,#ffe1ee,#eeb4e0)}
+.power-card{background:linear-gradient(150deg,#ffefc5,#f6c9e1);padding:5px;justify-content:space-between;gap:1px;border-color:#87506f}.power-card.lock{background:linear-gradient(145deg,#e9fbff,#a8d9ff)}.power-card.spark{background:linear-gradient(145deg,#fff4bc,#f6c36d)}.power-card.compass{background:linear-gradient(145deg,#e8ffe1,#a1e5c2)}.power-card.ward{background:linear-gradient(145deg,#e0ddff,#c7aef2)}.power-card.lantern{background:linear-gradient(145deg,#fff9bb,#ceec9e)}.power-card.hex{background:linear-gradient(145deg,#ffe1ee,#eeb4e0)}
 .power-title{font:900 11px/1 system-ui,sans-serif;color:#5d3d61;text-align:center;white-space:nowrap}.power-art{width:100%;border-radius:5px;border:1px solid #ac7a8860;box-shadow:0 1px 3px #5a3d5020}.power-footer{font:800 8px/1 system-ui,sans-serif;letter-spacing:1px;color:#7d5068;text-align:center}
 .mini-hand .power-card{padding:2px;justify-content:center}.mini-hand .power-title,.mini-hand .power-footer{display:none}.mini-hand .power-art{width:100%;border-radius:3px;border:0}
 .vault{background:#e9f6d8;border-color:#9f9458;color:#50604f}.vault strong{color:#6c5b46}
@@ -29,3 +29,26 @@ select,input:not([type=checkbox]){font:inherit;color:#4b3747;background:#fff9ed;
 .lower>div{border-top-color:#c699765f}.lower h2{color:#754b5f}.score-row b{color:#87516b}.score-row>span{display:flex;align-items:center;gap:7px}.score-avatar{width:25px;border-radius:6px}.score-row,#logs li{border-bottom-color:#c699765f}#logs{color:#725760}footer{color:#7a5b69}
 dialog{background:#fff0d3;color:#50374c;border-color:#b98965;box-shadow:0 12px 50px #3d234b60}dialog h2,dialog h3{color:#77465f}dialog::backdrop{background:#432b4c9e}.field{display:grid;gap:5px;margin:13px 0;font:700 14px system-ui,sans-serif}.dialog-actions{display:flex;gap:9px}.dialog-actions button{flex:1}#setup-error{color:#b13f56;font:13px system-ui,sans-serif}.handoff-art{display:grid;place-items:center;margin-bottom:12px}.handoff-portrait{width:130px;border-radius:18px;border:3px solid #bc8b69}#handoff{text-align:center;max-width:390px}.help-power{display:flex;align-items:center;gap:13px;padding:8px 0;border-bottom:1px solid #d3ac8d80}.help-power .playing-card{width:61px}.help-power p{margin:2px 0 0;font:13px/1.4 system-ui,sans-serif}
 @media(max-width:600px){.hero{min-height:145px}.hero-inner{min-height:141px}.opponents{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.rival{padding:7px}.portrait{width:39px;border-radius:9px}.player-summary{gap:5px}.player-name b{font-size:15px}.player-total b{font-size:21px}.player-total small{font-size:8px}.player-name small{font-size:9px}.playing-card{width:65px}.playing-card b{font-size:36px}.playing-card .motif{font-size:47px}.power-title{font-size:9px}.power-footer{font-size:7px}.mini-hand .playing-card{width:24px}.choice-head .playing-card{width:58px}.choice-head h3{font-size:18px}.power-tracker>div{padding:4px}.help-power .playing-card{width:56px}}
+
+/* Woodland edition: warm parchment, illustrated card faces and the tavern beyond the table. */
+:root{background:#d5d9b1}
+body{background:linear-gradient(90deg,#f4e8c4b8,#fff4d9f0 23%,#fff4d9f0 77%,#f4e8c4b8),url('assets/woodland.webp') center/cover fixed;color:#493142}
+.hero{min-height:244px;background:linear-gradient(90deg,#242112e8 0%,#292617b5 30%,#372b2430 63%,#372b2408),url('assets/woodland.webp') center 55%/cover;border:2px solid #bd9451;box-shadow:0 5px 0 #806044,0 14px 33px #59452545}
+.hero-inner{min-height:240px}
+.hero:after{border-color:#f8d08c9c;inset:8px}
+.hero h1{color:#fff0b8;text-shadow:0 3px #744923,0 6px 15px #191b10ba}
+.hero p{color:#fff0d4}
+.gamebar{background:#fff2d9df;border:1px solid #b99a68;border-radius:12px;padding:11px 14px;box-shadow:0 3px 10px #59452515}
+.atlas{background-image:url('assets/atlas-woodland.webp')}
+.rival{background:linear-gradient(140deg,#fffae5,#f7e3bd);border-color:#ae8958;box-shadow:0 3px 0 #b08b54,0 6px 14px #5543281f}
+.rival.active{background:linear-gradient(140deg,#fff9db,#ffe1a3);border-color:#bc843e;box-shadow:0 0 0 3px #efbe5a,0 7px 16px #67471f35}
+.portrait{width:59px;border:2px solid #c9a060;border-radius:11px;box-shadow:0 0 0 1px #785235,0 2px 3px #78523545}
+.table{background:radial-gradient(ellipse at 50% 0%,#e7f6d3,#bde2bc 55%,#9fc9ae);border-color:#bd9a5c;box-shadow:inset 0 0 0 5px #8cba9e,inset 0 0 0 6px #ffe5a5,0 5px 0 #94713f,0 15px 32px #5b50313d}
+.power-card{padding:4px;gap:3px;border:2px solid #8e643e;background:linear-gradient(#ffefc6,#f0c997);box-shadow:0 3px #7d593c,0 4px 9px #44301930}
+.power-card.hex{background:linear-gradient(145deg,#e8d3ff,#d2a1eb);border-color:#7a4e8d}
+.power-art{border-radius:4px;border:1px solid #82643d;box-shadow:0 1px 3px #3d292a40}
+.power-title{color:#51354d;font-size:11px;letter-spacing:.2px}
+.power-footer{color:#77563b;letter-spacing:1.1px}
+.lower{background:#fff3dbe3;border:1px solid #c6a879;border-radius:14px;padding:14px 16px;margin-top:24px}
+.lower>div{border-top:0}
+@media(max-width:600px){body{background:linear-gradient(#f8efd6c9,#fff4d9ed),url('assets/woodland.webp') center/cover fixed}.hero{min-height:167px;background-position:center 55%}.hero-inner{min-height:163px}.gamebar{padding:9px 10px}.portrait{width:42px;border-radius:9px}.power-title{font-size:9px}.power-card{padding:3px}.mini-hand .power-card{padding:2px}.lower{padding:10px}}

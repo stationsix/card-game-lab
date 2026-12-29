@@ -7,7 +7,7 @@ export const POWERS=Object.freeze({
   compass:{name:'Wayfinder',art:8,count:3,description:'Peek at the next card. Draw it or send it to the bottom.'},
   ward:{name:'Ward',art:9,count:3,description:'Absorb your next duplicate. The drawn duplicate is discarded.'},
   lantern:{name:'Lantern',art:10,count:2,description:'Each adjacent pair earns 2 more points if you bank safely.'},
-  jinx:{name:'Jinx',art:11,count:2,description:'Choose an active rival to skip their next turn.'}
+  hex:{name:'Hex',art:11,count:2,description:'Choose an active rival. They must draw instead of banking on their next turn.'}
 });
 export const ROUND_COUNT=5;
 const opponents=[
@@ -18,7 +18,7 @@ const opponents=[
 const isRank=n=>Number.isInteger(n)&&n>=1&&n<=RANKS;
 const sum=arr=>arr.reduce((a,b)=>a+b,0);
 const log=(g,message)=>{g.logs.unshift(message);};
-const fresh=p=>({...p,hand:[],vault:[],powers:[],status:'active',spark:0,vaultTokens:0,wards:0,lanterns:0,skip:0,roundPoints:0});
+const fresh=p=>({...p,hand:[],vault:[],powers:[],status:'active',spark:0,vaultTokens:0,wards:0,lanterns:0,forcedDraw:0,roundPoints:0});
 export const adjacentPairs=hand=>[...new Set(hand)].filter(n=>hand.includes(n+1)).length;
 export const powerBonus=p=>p.spark+2*p.lanterns*adjacentPairs(p.hand);
 export function makeDeck(rng=Math.random){
@@ -58,7 +58,7 @@ function clone(g){return {...g,deck:[...g.deck],discarded:[...g.discarded],playe
 function settle(g,i,status){
   const p=g.players[i];if(p.status!=='active')return;
   p.roundPoints=securedPoints(p)+(status==='banked'?scoreHand(p.hand)+powerBonus(p):0);
-  p.total+=p.roundPoints;p.status=status;p.vaultTokens=0;
+  p.total+=p.roundPoints;p.status=status;p.vaultTokens=0;p.forcedDraw=0;
   if(status==='banked')log(g,p.name+' banked '+p.roundPoints+' points.');
   else log(g,p.name+' busted'+(p.roundPoints?' but kept '+p.roundPoints+' vaulted points.':'.'));
 }
@@ -69,7 +69,7 @@ function endRound(g){
 function advance(g){
   if(g.pending)return g;
   if(!g.deck.length||g.players.every(p=>p.status!=='active')){endRound(g);return g;}
-  for(let i=1;;i++){const next=(g.turn+i)%g.players.length,p=g.players[next];if(p.status!=='active')continue;if(p.skip>0){p.skip--;log(g,p.name+' is skipping a turn.');continue;}g.turn=next;break;}
+  for(let i=1;;i++){const next=(g.turn+i)%g.players.length,p=g.players[next];if(p.status!=='active')continue;g.turn=next;break;}
   return g;
 }
 function protect(g,p,n){p.hand.splice(p.hand.indexOf(n),1);p.vault.push(n);log(g,p.name+' vaulted '+n+' for '+n+' guaranteed points.');}
@@ -95,7 +95,7 @@ function draw(g){
   else if(n==='compass'&&g.deck.length){g.pending={type:'compass',player:g.turn};}
   else if(n==='ward'){p.wards++;log(g,p.name+' gained a duplicate shield.');}
   else if(n==='lantern'){p.lanterns++;log(g,p.name+' lit a Lantern: +2 per adjacent pair.');}
-  else if(n==='jinx'){if(g.players.some((r,i)=>i!==g.turn&&r.status==='active'))g.pending={type:'jinx',player:g.turn};else log(g,'No active rivals to jinx.');}
+  else if(n==='hex'){if(g.players.some((r,i)=>i!==g.turn&&r.status==='active'))g.pending={type:'hex',player:g.turn};else log(g,'No active rivals to hex.');}
 }
 export function act(game,action){
   if(game.phase!=='playing'||typeof action!=='string')return game;
@@ -106,18 +106,18 @@ export function act(game,action){
       const n=Number(action.split(':')[1]);
       if(!action.startsWith('vault:')||!p.hand.includes(n))return game;
       g.pending=null;protect(g,g.players[g.turn],n);
-    }else if(['lock','jinx'].includes(g.pending.type)){
+    }else if(['lock','hex'].includes(g.pending.type)){
       const type=g.pending.type,i=Number(action.split(':')[1]);
       if(!action.startsWith(type+':')||!Number.isInteger(i)||i===g.turn||g.players[i]?.status!=='active')return game;
-      g.pending=null;if(type==='lock'){log(g,p.name+' locked out '+g.players[i].name+'.');settle(g,i,'banked');}else{g.players[i].skip++;log(g,p.name+' jinxed '+g.players[i].name+'.');}
+      g.pending=null;if(type==='lock'){log(g,p.name+' locked out '+g.players[i].name+'.');settle(g,i,'banked');}else{g.players[i].forcedDraw++;log(g,p.name+' hexed '+g.players[i].name+' — they must draw on their next turn.');}
     }else if(g.pending.type==='compass'){
       if(!['keep','tuck'].includes(action))return game;
       g.pending=null;
       if(action==='keep')draw(g);
       else {g.deck.unshift(g.deck.pop());log(g,p.name+' sent the revealed card to the bottom.');}
     }else return game;
-  }else if(action==='draw'){draw(g);}
-  else if(action==='bank'){settle(g,g.turn,'banked');}
+  }else if(action==='draw'){if(g.players[g.turn].forcedDraw>0)g.players[g.turn].forcedDraw--;draw(g);}
+  else if(action==='bank'){if(p.forcedDraw>0)return game;settle(g,g.turn,'banked');}
   else return game;
   return advance(g);
 }
@@ -133,7 +133,7 @@ export function botDecision(g,index=g.turn){
       // Protect the rank with the largest combination of face value and duplicate risk.
       return 'vault:'+([...p.hand].sort((a,b)=>(b+counts[b-1]*2)-(a+counts[a-1]*2))[0]);
     }
-    if(['lock','jinx'].includes(g.pending.type)){
+    if(['lock','hex'].includes(g.pending.type)){
       const targets=g.players.map((r,i)=>({r,i})).filter(({r,i})=>i!==index&&r.status==='active');
       // Lock out the strongest currently active rival, especially someone ready to overtake us.
       targets.sort((a,b)=>(b.r.total+potentialScore(b.r))-(a.r.total+potentialScore(a.r)));
@@ -142,7 +142,7 @@ export function botDecision(g,index=g.turn){
     return p.hand.includes(g.deck.at(-1))&&!p.wards?'tuck':'keep';
   }
   if(!g.deck.length)return 'bank';
-  if(!p.hand.length)return 'draw';
+  if(p.forcedDraw||!p.hand.length)return 'draw';
   const risk=p.wards?0:bustProbability(g,index),current=scoreHand(p.hand)+powerBonus(p);
   const gain=g.deck.reduce((s,n)=>s+(isRank(n)?(p.hand.includes(n)?(p.wards?0:-current):scoreHand([...p.hand,n])-scoreHand(p.hand)):n==='spark'?5:n==='vault'?4:2),0)/g.deck.length;
   const rivalTarget=Math.max(...g.players.filter((_,i)=>i!==index).map(r=>r.total+(r.status==='active'?potentialScore(r):0)));
