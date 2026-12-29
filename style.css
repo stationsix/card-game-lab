@@ -69,3 +69,24 @@ body{background:linear-gradient(90deg,#f4e8c4b8,#fff4d9f0 23%,#fff4d9f0 77%,#f4e
 @keyframes fortune-reveal{from{opacity:.15;transform:rotateY(-90deg) translateY(13px) scale(.86)}to{opacity:1;transform:rotateY(0) translateY(0) scale(1)}}
 @media(prefers-reduced-motion:reduce){.reveal-stage .playing-card{animation:none}}
 @media(max-height:520px){#draw-reveal{padding:14px}.reveal-stage{min-height:120px;padding:5px}.reveal-stage .playing-card{width:80px}.reveal-stage .playing-card b{font-size:45px}.reveal-stage .playing-card .motif{font-size:60px}}
+
+/* Interactive power cards and clear spent/held states. */
+button.playing-card{font:inherit;appearance:none;-webkit-appearance:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+button.playing-card:hover{transform:translateY(-3px);box-shadow:0 5px 0 #8e6245,0 9px 14px #60423445}
+.power-card.spent .power-art{filter:grayscale(.9) brightness(.8);opacity:.75}
+.power-card.spent{border-color:#846e6e;background:#e6d9cf;box-shadow:0 2px #897875}
+.power-card.spent .power-footer{color:#8e303f;font-weight:900}
+.power-card.hex:not(.spent) .power-footer,.power-card.ward:not(.spent) .power-footer{color:#31624c}
+.spent-mark{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-8deg);font:900 42px/1 system-ui,sans-serif;color:#fff5e5;text-shadow:0 2px 3px #442525;pointer-events:none}
+.mini-hand .spent-mark{font-size:18px}
+.cancel-hex{margin-top:9px;justify-content:center}
+.card-dialog{width:min(92vw,390px);text-align:center;padding:25px 24px 23px;background:radial-gradient(ellipse at 50% 35%,#fffce8,#ffedc8 68%,#f1d5aa);border:2px solid #bf9256}
+.card-dialog h2{font-size:clamp(23px,6vw,30px);line-height:1.15;margin:0 0 13px;overflow-wrap:anywhere}
+.card-dialog p{font:14px/1.5 system-ui,sans-serif;margin:10px 0}
+.card-dialog .reveal-points{font-weight:800;color:#6d4c30}
+.card-dialog .reveal-points:empty{display:none}
+.card-dialog button{justify-content:center}
+.card-dialog .inspect-stage{width:100%;border:0;border-radius:12px;margin:0;background:radial-gradient(ellipse,#f9d36977,transparent 70%);color:inherit}
+.card-dialog .reveal-stage .spent-mark{font-size:56px}
+#lockout-notice h2{color:#3b607b}
+@media(prefers-reduced-motion:reduce){button.playing-card{transition:none}}

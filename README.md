@@ -10,6 +10,8 @@ Original fantasy push-your-luck card game. Play five rounds solo against 1–3 c
 - Wayfinder ×3: draw the revealed next card or send it to the bottom.
 - Ward ×3: discard one duplicate without busting.
 - Lantern ×2: +2 per adjacent pair on a safe bank.
-- Hex ×2: choose an active rival who must draw instead of banking on their next turn. Multiple Hexes require one draw each.
+- Hex ×2: hold for a later turn in the same round; play instead of drawing or banking, and choose an active rival who must draw on their next turn. Multiple Hexes require one draw each.
 
 Powers appear in the hand as full-size illustrated cards. Player panels show cumulative scores; click to inspect strategy and details. Play online at https://stationsix.github.io/card-game-lab/. Run locally with `npm start` (Python 3) and test with `npm test` (Node 20+). Original fantasy art is in assets; GitHub Pages deploys main.
+
+Tap a power in your own hand on your turn to inspect it. Spent Wards and played Hexes are marked. Lockout targets acknowledge their result before the device is returned.
