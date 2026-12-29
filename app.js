@@ -1,4 +1,4 @@
-import {createGame,createLocalGame,act,nextRound,scoreHand,bustProbability,botDecision,ROUND_COUNT,RANK_COUNTS,POWERS,remainingCounts,remainingPowers,potentialScore,securedPoints,powerBonus} from './engine.js?v=5';
+import {createGame,createLocalGame,act,nextRound,scoreHand,bustProbability,botDecision,ROUND_COUNT,RANK_COUNTS,POWERS,remainingCounts,remainingPowers,potentialScore,securedPoints,powerBonus} from './engine.js?v=6';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let game=createGame(),timer=null,shownHuman=0,expanded=new Set();
@@ -22,7 +22,7 @@ function renderChoice(p,isHuman){
  if(type==='compass')choice.innerHTML=head+'<div class="peek">'+card(game.deck.at(-1))+'<div><button class="primary" data-action="keep">Draw it</button><button class="secondary" data-action="tuck">Send to bottom</button></div></div>';
 }
 function render(){
- const playing=game.phase==='playing',index=game.mode==='local'?shownHuman:0,p=game.players[index],active=game.players[game.turn],mine=playing&&game.turn===index&&p.human,canAct=mine&&!game.pending&&!$('handoff').open;
+ const playing=game.phase==='playing',index=game.mode==='local'?shownHuman:0,p=game.players[index],active=game.players[game.turn],mine=playing&&game.turn===index&&p.human,canAct=mine&&!game.pending&&!$('handoff').open&&!$('draw-reveal').open;
  $('round').textContent=game.round+' / '+ROUND_COUNT;$('deck').textContent=game.deck.length+' cards';$('mode-label').textContent=game.mode==='local'?'Pass & play':'Solo';
  $('opponents').innerHTML=game.players.map((r,i)=>{
   const open=expanded.has(i),activeClass=playing&&game.turn===i?' active':'';
@@ -55,6 +55,7 @@ function render(){
 }
 function schedule(){
  clearTimeout(timer);
+ if($('draw-reveal').open){render();return;}
  if(game.mode==='local'&&game.phase==='playing'&&game.turn!==shownHuman){
   $('handoff-art').innerHTML=art(game.players[game.turn].portrait,'handoff-portrait');
   $('handoff-title').textContent='Pass to '+game.players[game.turn].name;
@@ -63,7 +64,28 @@ function schedule(){
  render();
  if(game.phase==='playing'&&!game.players[game.turn].human){timer=setTimeout(()=>{game=act(game,botDecision(game));schedule();},game.players[0].status==='active'?650:1000);}
 }
-function human(action){if(game.phase==='playing'&&game.players[game.turn].human&&!$('handoff').open&&game.turn===shownHuman){game=act(game,action);schedule();}}
+// A local draw is acknowledged before any change of player or round.
+function showDrawReveal(before){
+ const {player,card:n}=game.revealed,p=game.players[player],prior=before.players[player];
+ const busted=p.status==='busted',warded=p.wards<prior.wards,banked=p.status==='banked',vaulted=p.vault.length>prior.vault.length;
+ const title=busted?'Busted!':warded?'Ward protected you!':p.name+' drew '+(typeof n==='number'?n:POWERS[n].name);
+ $('reveal-title').textContent=title;
+ $('reveal-card').innerHTML=card(n,busted?'duplicate':'');
+ $('reveal-summary').textContent=busted?'A duplicate! You kept '+p.roundPoints+' protected points.':warded?'Your Ward absorbed the duplicate. Your hand is safe.':typeof n==='string'?POWERS[n].description:vaulted?'This card is protected in your Vault.':banked?'Your hand was banked.':'Added to your hand.';
+ $('reveal-points').textContent=potentialScore(p)+' '+(p.status==='active'?'round points':'points banked');
+ $('reveal-continue').textContent=game.pending?'Resolve power':game.phase!=='playing'?'Continue':game.turn!==shownHuman?'Pass to '+game.players[game.turn].name:'Continue';
+ $('draw-reveal').classList.toggle('is-bust',busted);
+ $('draw-reveal').showModal();
+ render();
+}
+function human(action){
+ if(game.phase!=='playing'||!game.players[game.turn].human||$('handoff').open||$('draw-reveal').open||game.turn!==shownHuman)return;
+ const before=game;game=act(game,action);
+ if(game.mode==='local'&&game.revealed&&game.revealed!==before.revealed){showDrawReveal(before);return;}
+ schedule();
+}
+$('reveal-continue').addEventListener('click',()=>{$('draw-reveal').close();schedule();});
+$('draw-reveal').addEventListener('cancel',e=>e.preventDefault());
 $('draw').addEventListener('click',()=>human('draw'));$('bank').addEventListener('click',()=>human('bank'));
 $('choice').addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(b)human(b.dataset.action);});
 $('opponents').addEventListener('click',e=>{const b=e.target.closest('button[data-player]');if(b){const i=Number(b.dataset.player);expanded.has(i)?expanded.delete(i):expanded.add(i);render();$('opponents').querySelector('[data-player="'+i+'"]')?.focus();}});

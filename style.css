@@ -52,3 +52,20 @@ body{background:linear-gradient(90deg,#f4e8c4b8,#fff4d9f0 23%,#fff4d9f0 77%,#f4e
 .lower{background:#fff3dbe3;border:1px solid #c6a879;border-radius:14px;padding:14px 16px;margin-top:24px}
 .lower>div{border-top:0}
 @media(max-width:600px){body{background:linear-gradient(#f8efd6c9,#fff4d9ed),url('assets/woodland.webp') center/cover fixed}.hero{min-height:167px;background-position:center 55%}.hero-inner{min-height:163px}.gamebar{padding:9px 10px}.portrait{width:42px;border-radius:9px}.power-title{font-size:9px}.power-card{padding:3px}.mini-hand .power-card{padding:2px}.lower{padding:10px}}
+
+/* Pass-and-play: let the current player savor the draw before handing off. */
+#draw-reveal{width:min(92vw,390px);text-align:center;padding:25px 24px 23px;border:2px solid #bf9256;background:radial-gradient(ellipse at 50% 35%,#fffce8 0%,#ffedc8 68%,#f1d5aa 100%);overflow:auto}
+#draw-reveal h2{margin:0 0 13px;font-size:clamp(23px,6vw,32px);line-height:1.12;overflow-wrap:anywhere}
+.reveal-stage{min-height:190px;padding:13px;display:grid;place-items:center;perspective:800px;background:radial-gradient(ellipse,#f9d36977,transparent 70%)}
+.reveal-stage .playing-card{width:124px;box-shadow:0 5px 0 #8e6a49,0 10px 18px #5f3e3940;animation:fortune-reveal .48s cubic-bezier(.2,.75,.2,1) both}
+.reveal-stage .playing-card b{font-size:70px}
+.reveal-stage .playing-card .motif{font-size:94px}
+.reveal-stage .power-title{font-size:15px}
+.reveal-stage .power-footer{font-size:10px}
+#reveal-summary{margin:12px 0 5px;font:14px/1.45 system-ui,sans-serif}
+#draw-reveal .reveal-points{font-weight:800;color:#6d4c30;margin:0;font-size:18px}
+#draw-reveal.is-bust h2{color:#a1384b}
+#draw-reveal button{justify-content:center}
+@keyframes fortune-reveal{from{opacity:.15;transform:rotateY(-90deg) translateY(13px) scale(.86)}to{opacity:1;transform:rotateY(0) translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.reveal-stage .playing-card{animation:none}}
+@media(max-height:520px){#draw-reveal{padding:14px}.reveal-stage{min-height:120px;padding:5px}.reveal-stage .playing-card{width:80px}.reveal-stage .playing-card b{font-size:45px}.reveal-stage .playing-card .motif{font-size:60px}}

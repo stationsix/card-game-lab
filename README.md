@@ -1,6 +1,6 @@
 # Highline: Tavern of Fortunes
 
-Original fantasy push-your-luck card game. Play five rounds solo against 1–3 computer rivals or with a named friend in two-player pass-and-play mode. Highest total wins. All players see the public hands; a handoff prompt marks each local turn.
+Original fantasy push-your-luck card game. Play five rounds solo against 1–3 computer rivals or with a named friend in two-player pass-and-play mode. Highest total wins. All players see the public hands; a handoff prompt marks each local turn. After each local draw, an animated card reveal shows the result and points until the drawing player continues; power choices resolve before handoff.
 
 ## Deck: 72 cards
 52 numbers (1–10: 1, 2, 3, 4, 5, 5, 7, 7, 9, 9 copies) and 20 powers. Number face values score, with +3 for each active adjacent pair. A duplicate busts the unprotected hand.
