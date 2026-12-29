@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#271e35"><title>Highline — Tavern of Fortunes</title><link rel="stylesheet" href="style.css?v=3"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f3dfb9"><title>Highline — Tavern of Fortunes</title><link rel="stylesheet" href="style.css?v=4"></head>
 <body><main class="shell">
 <header class="hero"><div class="hero-inner"><div><span class="eyebrow">TAVERN OF FORTUNES</span><h1>Highline<span>!</span></h1><p>A game of good fortune &amp; questionable decisions.</p></div><button class="small secondary" id="rules">How to play</button></div></header>
-<div class="gamebar"><div><small>ROUND</small><strong id="round"></strong></div><div><small>DECK</small><strong id="deck"></strong></div><div class="setup"><label for="rivals">Rivals</label><select id="rivals"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select><button id="reset" class="small secondary">New game</button></div></div>
-<section aria-label="Rivals" id="opponents" class="opponents"></section>
-<section class="table" aria-label="Your hand">
-<div class="table-heading"><div><span class="eyebrow">YOUR HAND</span><h2 id="message" aria-live="polite"></h2><p id="turn-detail" class="turn-detail"></p></div><div class="score"><small>ROUND POINTS</small><strong id="points">0</strong></div></div>
+<div class="gamebar"><div><small>ROUND</small><strong id="round"></strong></div><div><small>DECK</small><strong id="deck"></strong></div><div class="setup"><span id="mode-label">Solo</span><button id="reset" class="small primary">New game</button></div></div>
+<section aria-label="Players" id="opponents" class="opponents"></section>
+<section class="table" aria-label="Current hand">
+<div class="table-heading"><div><span class="eyebrow" id="hand-label">YOUR HAND</span><h2 id="message" aria-live="polite"></h2><p id="turn-detail" class="turn-detail"></p></div><div class="score"><small>ROUND POINTS</small><strong id="points">0</strong></div></div>
 <div id="hand" class="hand"></div>
 <div id="vault" class="vault" hidden></div>
 <div id="last-draw" class="last-draw" aria-live="polite"></div>
@@ -18,8 +18,10 @@
 <section class="lower"><div><h2>Scoreboard</h2><div id="scores"></div></div><div><h2>Table activity</h2><ol id="logs"></ol></div></section>
 <footer>Five rounds. Fortune favors the brave (sometimes).</footer>
 </main>
-<dialog id="help"><h2>Welcome to the tavern!</h2><p>Five rounds, 1–3 rivals, highest total wins. Draw or bank. Rivals still play after you bank until everyone finishes.</p>
-<h3>Number cards</h3><p>62 cards: 52 numbered cards plus 10 powers. Ranks 1–10 have 1, 2, 3, 4, 5, 5, 7, 7, 9, 9 copies. Each number is worth its face value; every adjacent pair in your active hand adds 3 points. A duplicate active rank busts your hand. Vaulted cards are separate and safe.</p>
-<h3>Power cards</h3><ul><li>🔐 <b>Vault:</b> Choose one active number to protect. Its face value is safe even on a bust. It no longer counts toward adjacency or duplicate detection. If your hand is empty, the next number is vaulted automatically.</li><li>🧊 <b>Lockout:</b> Choose an active rival to force them to bank. They keep their points but cannot draw again that round.</li><li>✨ <b>Firefly:</b> +5 points if you bank safely; lost if you bust.</li><li>🧭 <b>Wayfinder:</b> Peek at the next card. Draw it now, or send it to the bottom and end your turn.</li></ul>
-<p>Completing a full 10-number active hand banks automatically. Each round uses a fresh shuffled deck. If the deck runs out, active players bank. Your total updates as soon as you bank or bust.</p><button id="closeHelp" class="primary">Let's play!</button></dialog>
-<script type="module" src="app.js?v=3"></script></body></html>
+<dialog id="setup-dialog"><form id="setup-form"><h2>Gather your players</h2><label class="field">Game mode<select id="game-mode"><option value="solo">Solo vs computer</option><option value="local">Pass &amp; play — two people</option></select></label><label class="field">Player 1 name<input id="name-one" maxlength="24" placeholder="Your name" value="You" required></label><label class="field" id="name-two-field" hidden>Player 2 name<input id="name-two" maxlength="24" placeholder="Second player's name"></label><label class="field" id="rival-field">Computer rivals<select id="rivals"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option></select></label><p id="setup-error" role="alert"></p><div class="dialog-actions"><button type="submit" class="primary">Start game</button><button type="button" class="secondary" id="cancel-setup">Cancel</button></div></form></dialog>
+<dialog id="handoff"><div id="handoff-art" class="handoff-art"></div><h2 id="handoff-title"></h2><p>Pass the device to the next player.</p><button id="ready" class="primary">Ready to play</button></dialog>
+<dialog id="help"><h2>Welcome to the tavern!</h2><p>Five rounds. Play solo against up to three computer rivals or pass and play with a friend. Highest total wins. Other players continue after you bank.</p>
+<h3>Number cards</h3><p>72 cards: 52 numbered cards plus 20 powers. Ranks 1–10 have 1, 2, 3, 4, 5, 5, 7, 7, 9, 9 copies. Each number earns its face value; adjacent pairs in your active hand add 3. Duplicates bust unless protected by a Ward. Vaulted numbers are safe.</p>
+<h3>Power cards</h3><div id="help-powers"></div>
+<p>All ten different active numbers automatically bank. Each round uses a fresh deck; active players bank if it runs out. Your total updates as soon as you bank or bust.</p><button id="closeHelp" class="primary">Let's play!</button></dialog>
+<script type="module" src="app.js?v=4"></script></body></html>

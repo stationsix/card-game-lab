@@ -1,26 +1,15 @@
-# Card Game Lab — Highline: Tavern of Fortunes
+# Highline: Tavern of Fortunes
 
-An original solo push-your-luck card game. Play five rounds against one to three computer rivals. Bank when ready; remaining rivals continue taking turns. Highest total wins.
+Original fantasy push-your-luck card game. Play five rounds solo against 1–3 computer rivals or with a named friend in two-player pass-and-play mode. Highest total wins. All players see the public hands; a handoff prompt marks each local turn.
 
-## 62-card deck
+## Deck: 72 cards
+52 numbers (1–10: 1, 2, 3, 4, 5, 5, 7, 7, 9, 9 copies) and 20 powers. Number face values score, with +3 for each active adjacent pair. A duplicate busts the unprotected hand.
+- Vault ×4: protect one number, or reserve protection for your next number.
+- Lockout ×3: force an active rival to bank.
+- Firefly ×3: +5 points on a safe bank.
+- Wayfinder ×3: draw the revealed next card or send it to the bottom.
+- Ward ×3: discard one duplicate without busting.
+- Lantern ×2: +2 per adjacent pair on a safe bank.
+- Jinx ×2: choose an active rival who skips their next turn.
 
-| Rank | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Copies | 1 | 2 | 3 | 4 | 5 | 5 | 7 | 7 | 9 | 9 |
-
-52 number cards + 10 powers. Each active adjacent pair earns +3. Duplicate active number busts the active hand. Vaulted cards are safe, don't count toward adjacency or duplicates, and retain face value. Banks and busts immediately settle their score; others keep playing until their turns end.
-
-- **Vault x3:** choose a number to protect, or reserve protection for the next number if empty.
-- **Lockout x2:** force one active rival to bank.
-- **Firefly x3:** +5 if safely banked, lost if busted.
-- **Wayfinder x2:** reveal the next card; draw it now or move it to the bottom.
-  
-The odds indicator and optional tracker account for remaining number and power cards. A fresh deck and rotating starter begin each round.
-
-## Run
-No build step or runtime dependencies. Run `python3 -m http.server 8080` locally or visit https://stationsix.github.io/card-game-lab/.
-
-## Tests
-`npm test` (Node 20+). The engine tests cover special cards, continued rival play, scoring, deck exhaustion and hundreds of simulated games. Original fantasy tavern illustration is in `assets/tavern.webp`.
-
-GitHub Pages deploys from main.
+Powers appear in the hand as full-size illustrated cards. Player panels show cumulative scores; click to inspect strategy and details. Play online at https://stationsix.github.io/card-game-lab/. Run locally with `npm start` (Python 3) and test with `npm test` (Node 20+). Original fantasy art is in assets; GitHub Pages deploys main.
